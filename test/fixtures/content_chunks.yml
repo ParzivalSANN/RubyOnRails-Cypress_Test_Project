@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  chunk_type: MyString
+  content_md: MyText
+  llm_file: one
+
+two:
+  chunk_type: MyString
+  content_md: MyText
+  llm_file: two
