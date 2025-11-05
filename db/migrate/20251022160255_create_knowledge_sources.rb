@@ -1,4 +1,5 @@
-class CreateKnowledgeSources < ActiveRecord::Migration[8.2]
+class CreateUsers < ActiveRecord::Migration[8.0]
+
   def change
     create_table :knowledge_sources do |t|
       t.string :name

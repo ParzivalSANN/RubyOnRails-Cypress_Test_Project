@@ -1,4 +1,5 @@
-class CreateContentChunks < ActiveRecord::Migration[8.2]
+class CreateUsers < ActiveRecord::Migration[8.0]
+
   def change
     create_table :content_chunks do |t|
       t.string :chunk_type

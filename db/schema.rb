@@ -10,13 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2025_10_22_160305) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_04_085145) do
   create_table "api_keys", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.datetime "last_used_at"
     t.string "token"
-    t.datetime "updated_at", null: false
+    t.datetime "last_used_at"
     t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["token"], name: "index_api_keys_on_token", unique: true
     t.index ["user_id"], name: "index_api_keys_on_user_id"
   end
@@ -24,37 +24,44 @@ ActiveRecord::Schema[8.2].define(version: 2025_10_22_160305) do
   create_table "content_chunks", force: :cascade do |t|
     t.string "chunk_type"
     t.text "content_md"
-    t.datetime "created_at", null: false
     t.integer "llm_file_id", null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["llm_file_id"], name: "index_content_chunks_on_llm_file_id"
   end
 
   create_table "knowledge_sources", force: :cascade do |t|
-    t.datetime "created_at", null: false
     t.string "name"
     t.string "source_url"
     t.string "status"
-    t.datetime "updated_at", null: false
     t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_knowledge_sources_on_user_id"
   end
 
   create_table "llm_files", force: :cascade do |t|
-    t.datetime "created_at", null: false
     t.string "file_type"
-    t.integer "knowledge_source_id", null: false
-    t.text "raw_content"
     t.string "status"
+    t.text "raw_content"
+    t.integer "knowledge_source_id", null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["knowledge_source_id"], name: "index_llm_files_on_knowledge_source_id"
   end
 
-  create_table "users", force: :cascade do |t|
+  create_table "posts", force: :cascade do |t|
+    t.string "title"
+    t.text "body"
     t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "users", force: :cascade do |t|
     t.string "email"
     t.string "name"
     t.string "password_digest"
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
   end

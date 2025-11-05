@@ -1,4 +1,5 @@
-class CreateLlmFiles < ActiveRecord::Migration[8.2]
+class CreateUsers < ActiveRecord::Migration[8.0]
+
   def change
     create_table :llm_files do |t|
       t.string :file_type
