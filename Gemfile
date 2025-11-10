@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # Use main development branch of Rails
-gem "rails", "8.0.3" # Veya en son stabil sürüm neyse, örn: "~> 7.1"
+gem "rails", "8.1.1" # Veya en son stabil sürüm neyse, örn: "~> 7.1"
 # Use sqlite3 as the database for Active Record
 gem "sqlite3", ">= 2.1"
 # Use the Puma web server [https://github.com/puma/puma]
